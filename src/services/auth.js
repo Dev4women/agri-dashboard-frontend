@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "https://agri-dashboard-api.onrender.com";
+const API_URL = "https://agri-dashboard-api.onrender.com/auth";
 
 export const login = async (email, password) => {
   const response = await axios.post(`${API_URL}/login`, { email, password });
