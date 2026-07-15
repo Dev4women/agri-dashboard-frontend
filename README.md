@@ -1,16 +1,55 @@
-# React + Vite
+# Agri Dashboard Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interface React pour le Dashboard Agricole Algérien — permet aux agriculteurs de gérer leurs parcelles, consulter la météo en temps réel, et obtenir des recommandations générées par IA (Google Gemini) en 3 langues (arabe, français, anglais).
 
-Currently, two official plugins are available:
+## Contexte du projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Ce projet a été conçu comme réponse concrète à un enjeu national algérien : la souveraineté alimentaire et l'aide aux agriculteurs face aux aléas climatiques. L'interface est pensée pour être accessible à un public trilingue (arabe, français, anglais), reflet de la réalité linguistique du pays.
 
-## React Compiler
+## Stack technique
+- React + Vite
+- Redux Toolkit (state management : authentification, parcelles)
+- React Router DOM (navigation SPA)
+- Axios (appels API)
+- CSS responsive (mobile, tablette, desktop)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Installation
 
-## Expanding the Oxlint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Le backend associé doit tourner sur `http://localhost:3001`.
+
+## Backend associé
+
+Ce frontend consomme l'API disponible ici :
+[agri-dashboard-api](https://github.com/Dev4women/agri-dashboard-api)
+
+## Identifiants de test
+
+- Email : agriculteur@test.com
+- Mot de passe : 123456
+
+*Il est aussi possible de créer un nouveau compte via la page d'inscription.*
+
+## Fonctionnalités
+
+- **Authentification** : inscription et connexion via JWT
+- **Gestion des parcelles** : créer, consulter, modifier, supprimer des parcelles agricoles (culture, wilaya, surface, présence de serre, arbres d'ombrage, type d'irrigation)
+- **Météo en temps réel** : affichage automatique de la météo pour chaque parcelle selon sa wilaya
+- **Recommandations IA** : génération de conseils agricoles personnalisés (culture + météo + caractéristiques de la parcelle) en arabe, français et anglais, via l'API Google Gemini
+- **Interface trilingue** : tous les textes de l'interface sont affichés en arabe, français et anglais
+- **Responsive design** : interface adaptée mobile, tablette et desktop
+- **Routes protégées** : les pages de gestion nécessitent une authentification (redirection automatique vers la connexion)
+
+## Structure du projet
+
+```
+src/
+  components/    → Navbar, ProtectedRoute, WeatherCard, RecommandationCard
+  pages/         → Login, Register, Dashboard, ParcelleForm, ParcelleDetail
+  services/      → api.js (appels backend), auth.js (gestion JWT)
+  store/         → Redux Toolkit (authSlice, parcellesSlice)
+```
